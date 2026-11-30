@@ -9,7 +9,7 @@ import pandas as pd
 
 # Locate the Excel file beside this Python script.
 excel_path = Path(
-    "Group18_Existing_Workbook_Single_Optimization.xlsx"
+    "Sample_Data.xlsx"
 )
 
 employees = pd.read_excel(
