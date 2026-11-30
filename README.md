@@ -155,7 +155,7 @@ if m.Status == GRB.OPTIMAL:
         if y[i].X > 0.5:
             assigned = [s for s in shift if x[i,s].X > 0.5]
             total_hours = sum(hours[s] for s in assigned)
-            print(f"{i}: {total_hours} hours, shifts {assigned}")
+            print(f"{i}: {total_hours:.0f} hours, shifts {assigned}")
 else:
     print(f"No optimal solution found (status {m.Status})")
 
