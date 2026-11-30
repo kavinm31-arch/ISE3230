@@ -8,9 +8,8 @@ from pathlib import Path
 import pandas as pd
 
 # Locate the Excel file beside this Python script.
-excel_path = (
-    Path(__file__).resolve().parent
-    / "Group18_Existing_Workbook_Single_Optimization.xlsx"
+excel_path = Path(
+    "Group18_Existing_Workbook_Single_Optimization.xlsx"
 )
 
 employees = pd.read_excel(
