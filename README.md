@@ -109,6 +109,7 @@ for s in shift:
 
 print(f"Loaded {len(candidate)} candidates and {len(shift)} shifts.")
 
+# Create decision variables and objective function (Kempter)
 y = m.addVars(candidate, lb=0, vtype=GRB.BINARY, name="hiring")
 x = m.addVars(candidate, shift, vtype=GRB.BINARY, name="scheduling")
 
@@ -120,16 +121,16 @@ m.setObjective(
     GRB.MINIMIZE
 )
 
-# Add constraints for hiring and scheduling (cannont schedule if a candidate is not hiried)
+# Add constraints for hiring and scheduling (cannont schedule if a candidate is not hiried) (Kempter)
 for i in candidate:
   for s in shift:
     m.addConstr(x[i,s] <= y[i])
 
-# Add constraints for min working hours
+# Add constraints for min working hours (Kempter)
 for i in candidate:
   m.addConstr(gp.quicksum(x[i,s] * hours[s] for s in shift) >= min_hours[i] * y[i])
 
-# Add constraints for max working hours
+# Add constraints for max working hours (Kempter)
 for i in candidate:
   m.addConstr(gp.quicksum(x[i,s] * hours[s] for s in shift) <= max_hours[i] * y[i])
 
